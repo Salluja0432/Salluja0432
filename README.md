@@ -31,16 +31,17 @@ Também utilizo **Git e GitHub** para versionar meus trabalhos, organizar os rep
 
 ### [AntiGravity System (AG-S)](./projects/ag-s/README.md)
 
-Framework em desenvolvimento para coordenar trabalho assistido por múltiplas IAs, preservando governança humana, limites de permissão, fontes canônicas e evidências verificáveis.
+Projeto em desenvolvimento que surgiu durante o trabalho em um projeto de software anterior, a partir de uma pergunta prática: seria possível usar diferentes chatbots e ferramentas de IA em um ambiente mais integrado, compartilhando contexto, pastas e arquivos sem precisar alternar constantemente entre aplicações?
 
-A apresentação pública começa pelo problema e pela proposta do sistema, mostra o fluxo planejado de execução e apresenta cinco páginas conceituais de interface criadas no Figma. Em seguida, disponibiliza a base técnica verificável: contrato compartilhado v0.1.0, esquemas JSON, exemplos sintéticos e validador.
+A partir dessa ideia, o AG-S evoluiu para a exploração de uma arquitetura federada de coordenação, com contexto estruturado, governança humana, permissões explícitas e evidências rastreáveis. A vitrine pública apresenta a origem da ideia, a proposta, o fluxo planejado, cinco páginas conceituais do Figma e a base técnica atualmente documentada.
 
-**Estado:** projeto em estágio inicial. As páginas do Figma são idealizações, não telas de um produto implementado. Não há alegação de adoção externa ou dependentes verificados. A licença ainda está pendente.
+**Estado:** projeto em estágio inicial, testado até aqui no desktop local do autor. A vitrine é um recorte curado; não representa um produto pronto, uma integração universal entre chatbots ou adoção externa comprovada. O material dentro de `projects/ag-s/` está sob Apache-2.0; essa licença não cobre o restante deste repositório.
 
-- [O que é o AG-S e como pretende funcionar](./projects/ag-s/README.md)
+- [Origem, proposta e visão geral do AG-S](./projects/ag-s/README.md)
 - [Fluxo de execução e roadmap](./projects/ag-s/docs/EXECUTION_ROADMAP.md)
 - [Atlas de conceitos do Figma — P-01 a P-05](./projects/ag-s/docs/DESIGN_CONCEPTS.md)
 - [Contrato compartilhado v0.1.0](./projects/ag-s/contracts/v0.1.0/README.md)
+- [Licença e seu escopo](./projects/ag-s/LICENSE_STATUS.md)
 
 ### [Space Invaders — Módulo 3](https://github.com/Salluja0432/archiejoestar/tree/module3/SPACE_INVADERS)
 
