@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ag-s.local/contracts/v0.1.0/schemas/project-profile.schema.json",
+  "title": "AG-S project profile — draft 0.1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/recordEnvelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "project"
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical repository identifier only; do not include credentials or tokens."
+        },
+        "canonical_branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_instructions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "scope_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "security_classification": {
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED"
+          ]
+        },
+        "allowed_data_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "forbidden_data_classes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "acceptance_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "record_type",
+        "project_id",
+        "name",
+        "repository",
+        "canonical_branch",
+        "canonical_instructions",
+        "scope_summary",
+        "security_classification",
+        "allowed_data_classes",
+        "forbidden_data_classes",
+        "acceptance_rules"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false,
+  "description": "A pointer and policy profile for one project; it does not mirror project source code. Semantic rule: id must equal project_id."
+}

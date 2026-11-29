@@ -1,0 +1,20 @@
+{
+  "contract_id": "ag-s.shared-record-contract",
+  "version": "0.1.0",
+  "status": "ADOPTED",
+  "adopted_on": "2026-11-22",
+  "approved_by": "Project owner",
+  "decision_record": "../../docs/ADOPTION.md",
+  "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
+  "record_types": [
+    "project",
+    "task",
+    "agent",
+    "server",
+    "artifact_manifest",
+    "evidence"
+  ],
+  "canonical": true,
+  "immutable_release": true,
+  "public_snapshot_source_commit": "78e145ba3b810a5469a8b35647ccb589711b4965"
+}

@@ -1,0 +1,55 @@
+{
+  "recorded_on": "2026-11-22",
+  "status": "RECORDED_VALIDATION_PASS",
+  "validator": {
+    "name": "Python jsonschema",
+    "version": "4.26.0",
+    "dialect": "JSON Schema Draft 2020-12"
+  },
+  "results": {
+    "schema_meta_validation": {
+      "checked": 7,
+      "passed": 7
+    },
+    "sample_validation": {
+      "checked": 7,
+      "passed": 7
+    },
+    "negative_tests": {
+      "structural": {
+        "checked": 11,
+        "rejected": 11
+      },
+      "semantic": {
+        "checked": 7,
+        "rejected": 7
+      },
+      "total": {
+        "checked": 18,
+        "rejected": 18
+      }
+    }
+  },
+  "recorded_integrity_check": {
+    "files_checked": 15,
+    "git_blob_hash_matches": 15,
+    "byte_identical": true
+  },
+  "positive_semantic_checks": [
+    "project, manifest, and evidence identifiers are internally consistent",
+    "artifact fixture byte size and SHA-256 match",
+    "MCP endpoint and transport combinations are checked",
+    "protocol revision date format is checked",
+    "acceptance criterion identifiers are unique",
+    "MET criteria have evidence references included in the task aggregate",
+    "completed tasks meet all criteria and required approval rules"
+  ],
+  "limitations": [
+    "The recorded test run predates this public export; re-run the validator from the public snapshot for fresh verification.",
+    "The validator does not resolve every evidence reference against an existing canonical record.",
+    "A human reviewer must judge whether evidence actually proves a criterion.",
+    "Agent self-report is not independent verification.",
+    "External artifact URIs are not downloaded or hashed."
+  ],
+  "execution_scope": "Offline contract validation only; no production service, database, external API, or hosted runtime was validated."
+}

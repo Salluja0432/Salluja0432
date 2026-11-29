@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "task",
+  "id": "AGS-EXAMPLE-001",
+  "project_id": "ag-s-example",
+  "created_at": "2026-11-22T19:30:00-03:00",
+  "updated_at": "2026-11-22T19:30:00-03:00",
+  "title": "Validate the draft task contract",
+  "objective": "Check a synthetic task record against the AG-S schema.",
+  "status": "READY",
+  "owner": "human",
+  "assigned_agent": "example.local-agent",
+  "scope": {
+    "allowed_paths": [
+      "contracts/draft-0.1.0/**"
+    ],
+    "forbidden_paths": [
+      "**/.env*",
+      "**/secrets/**"
+    ],
+    "allowed_actions": [
+      "READ"
+    ]
+  },
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-01",
+      "description": "The example task validates against the draft task schema.",
+      "status": "PENDING",
+      "evidence_refs": []
+    },
+    {
+      "criterion_id": "AC-02",
+      "description": "The example contains no live project or user data.",
+      "status": "PENDING",
+      "evidence_refs": []
+    }
+  ],
+  "dependencies": [],
+  "evidence_refs": [],
+  "next_action": "Run the schema validator.",
+  "approval": {
+    "required": false,
+    "status": "NOT_REQUIRED",
+    "scope": "Read-only synthetic schema validation."
+  }
+}

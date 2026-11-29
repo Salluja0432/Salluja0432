@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ag-s.local/contracts/v0.1.0/schemas/agent-profile.schema.json",
+  "title": "AG-S agent/client profile — draft 0.1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/recordEnvelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "agent"
+        },
+        "agent_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product_surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan_tier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supported_integration_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "MCP",
+              "NATIVE_CONNECTOR",
+              "LOCAL_FILE",
+              "MANUAL_HANDOFF"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "supported_transports": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "STDIO",
+              "STREAMABLE_HTTP",
+              "SSE",
+              "WEBSOCKET"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "supported_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "known_limits_regions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "permission_approval_behavior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verification_source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "record_type",
+        "agent_id",
+        "vendor",
+        "product_surface",
+        "supported_integration_modes",
+        "supported_transports",
+        "supported_capabilities",
+        "known_limits_regions",
+        "permission_approval_behavior",
+        "last_verified_at",
+        "verification_source_refs"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false,
+  "description": "Capability record for a precise product surface, not a generic vendor brand. Plan/version fields are optional and must not contain account identifiers."
+}

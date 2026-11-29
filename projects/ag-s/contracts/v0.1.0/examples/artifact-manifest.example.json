@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "artifact_manifest",
+  "id": "MANIFEST-EXAMPLE-001",
+  "manifest_id": "MANIFEST-EXAMPLE-001",
+  "project_id": "ag-s-example",
+  "created_at": "2026-11-22T19:30:00-03:00",
+  "updated_at": "2026-11-22T19:30:00-03:00",
+  "artifacts": [
+    {
+      "location": "examples/fixture-artifact.txt",
+      "media_type": "text/plain",
+      "byte_size": 32,
+      "sha256": "e9f4bc1d7000e8be780f9ce5aba143beb51da5f7bba3a6cd8d6c779d3afdc2d7",
+      "creator_tool": "synthetic-example-generator",
+      "source_inputs": [],
+      "review_status": "NOT_REQUIRED"
+    }
+  ],
+  "reviewed_by": null,
+  "delivery_status": "PREPARING"
+}

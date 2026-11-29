@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "server",
+  "id": "example.readonly.server",
+  "server_id": "example.readonly.server",
+  "created_at": "2026-11-22T19:30:00-03:00",
+  "updated_at": "2026-11-22T19:30:00-03:00",
+  "display_name": "Synthetic read-only server",
+  "maintainer": "AG-S schema examples",
+  "endpoint_class": "REMOTE",
+  "transport": "STREAMABLE_HTTP",
+  "authentication_scheme": "NONE",
+  "compatible_agent_ids": [
+    "example.local-agent"
+  ],
+  "cost_and_plan_requirements": {
+    "pricing_model": "FREE",
+    "requirements": [],
+    "notes": "Synthetic example only; not an available service."
+  },
+  "data_access_boundary": {
+    "description": "Synthetic records only.",
+    "allowed_data_classes": [
+      "synthetic"
+    ],
+    "forbidden_data_classes": [
+      "credentials",
+      "personal_data"
+    ],
+    "allowed_paths": [],
+    "forbidden_paths": [
+      "**/secrets/**"
+    ]
+  },
+  "tools": [
+    {
+      "name": "lookup_example_item",
+      "classification": "READ_ONLY",
+      "input_schema_ref": "example://schemas/lookup-example-item",
+      "description": "Synthetic read-only lookup."
+    }
+  ],
+  "last_verified_at": "2026-11-22T19:30:00-03:00",
+  "supported_protocol_versions": [
+    "2026-07-28"
+  ]
+}

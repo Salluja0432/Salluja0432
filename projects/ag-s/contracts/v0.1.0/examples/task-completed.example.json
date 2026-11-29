@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "task",
+  "id": "AGS-EXAMPLE-002",
+  "project_id": "ag-s-example",
+  "created_at": "2026-11-22T19:30:00-03:00",
+  "updated_at": "2026-11-22T19:30:00-03:00",
+  "title": "Completed synthetic task example",
+  "objective": "Demonstrate a completed task whose criterion is linked to evidence.",
+  "status": "COMPLETED",
+  "owner": "human",
+  "assigned_agent": "example.local-agent",
+  "scope": {
+    "allowed_paths": [
+      "contracts/draft-0.1.0/**"
+    ],
+    "forbidden_paths": [
+      "**/.env*",
+      "**/secrets/**"
+    ],
+    "allowed_actions": [
+      "READ"
+    ]
+  },
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-01",
+      "description": "The completed task example is supported by the synthetic evidence record.",
+      "status": "MET",
+      "evidence_refs": [
+        "evidence.example.json"
+      ]
+    }
+  ],
+  "dependencies": [],
+  "evidence_refs": [
+    "evidence.example.json"
+  ],
+  "next_action": "No further work; retained as a completed-state fixture.",
+  "approval": {
+    "required": true,
+    "status": "APPROVED",
+    "scope": "Explicit human review of the synthetic completed task example."
+  }
+}

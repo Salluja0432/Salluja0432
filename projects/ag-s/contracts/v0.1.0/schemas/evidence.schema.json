@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ag-s.local/contracts/v0.1.0/schemas/evidence.schema.json",
+  "title": "AG-S evidence record — draft 0.1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/recordEnvelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "evidence"
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "enum": [
+            "USER_REPORT",
+            "POWERSHELL_OUTPUT",
+            "GITHUB_READBACK",
+            "AGENT_RESPONSE",
+            "AUTOMATED_TEST",
+            "SCREENSHOT",
+            "OTHER"
+          ]
+        },
+        "observed_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verification_method": {
+          "$ref": "common.schema.json#/$defs/verificationMethod"
+        },
+        "result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "INFO"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "record_type",
+        "evidence_id",
+        "claim",
+        "source_type",
+        "observed_by",
+        "observed_at",
+        "verification_method",
+        "result",
+        "evidence_refs",
+        "limitations"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false,
+  "description": "Records what a claim is based on. Agent self-report must never be described as independent verification. Semantic rule: id must equal evidence_id."
+}

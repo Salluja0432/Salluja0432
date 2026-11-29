@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ag-s.local/contracts/v0.1.0/schemas/artifact-manifest.schema.json",
+  "title": "AG-S artifact manifest — draft 0.1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/recordEnvelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "artifact_manifest"
+        },
+        "manifest_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "handoff_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "location": {
+                "type": "string",
+                "minLength": 1
+              },
+              "media_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "byte_size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[A-Fa-f0-9]{64}$"
+              },
+              "creator_tool": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_inputs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "review_status": {
+                "enum": [
+                  "PENDING",
+                  "APPROVED",
+                  "REJECTED",
+                  "NOT_REQUIRED"
+                ]
+              }
+            },
+            "required": [
+              "location",
+              "media_type",
+              "byte_size",
+              "sha256",
+              "creator_tool",
+              "source_inputs",
+              "review_status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "reviewed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delivery_status": {
+          "enum": [
+            "PREPARING",
+            "READY_FOR_REVIEW",
+            "APPROVED",
+            "REJECTED",
+            "DELIVERED",
+            "SUPERSEDED"
+          ]
+        }
+      },
+      "required": [
+        "record_type",
+        "manifest_id",
+        "project_id",
+        "artifacts",
+        "reviewed_by",
+        "delivery_status"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false,
+  "description": "Provenance metadata for delivered artifacts. Semantic rule: id must equal manifest_id. A valid SHA-256 shape does not prove the digest matches the referenced file."
+}

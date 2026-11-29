@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ag-s.local/contracts/v0.1.0/schemas/mcp-server.schema.json",
+  "title": "AG-S MCP server and tool registry record — draft 0.1.0",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/recordEnvelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "server"
+        },
+        "server_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maintainer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endpoint_class": {
+          "enum": [
+            "LOCAL",
+            "REMOTE"
+          ]
+        },
+        "transport": {
+          "enum": [
+            "STDIO",
+            "STREAMABLE_HTTP",
+            "SSE_LEGACY",
+            "CUSTOM"
+          ],
+          "description": "STDIO and STREAMABLE_HTTP are standard transports. SSE_LEGACY is backward-compatibility only. Custom transports must be named in custom_transport_name."
+        },
+        "authentication_scheme": {
+          "enum": [
+            "NONE",
+            "BEARER_TOKEN",
+            "OAUTH2",
+            "API_KEY",
+            "CUSTOM"
+          ]
+        },
+        "compatible_agent_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "cost_and_plan_requirements": {
+          "type": "object",
+          "properties": {
+            "pricing_model": {
+              "enum": [
+                "FREE",
+                "SUBSCRIPTION",
+                "USAGE_BASED",
+                "MIXED",
+                "UNKNOWN"
+              ]
+            },
+            "requirements": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pricing_model",
+            "requirements"
+          ],
+          "additionalProperties": false
+        },
+        "data_access_boundary": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "allowed_data_classes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "forbidden_data_classes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "allowed_paths": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "forbidden_paths": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "description",
+            "allowed_data_classes",
+            "forbidden_data_classes",
+            "allowed_paths",
+            "forbidden_paths"
+          ],
+          "additionalProperties": false
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "classification": {
+                "$ref": "common.schema.json#/$defs/toolClassification"
+              },
+              "input_schema_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "classification",
+              "input_schema_ref"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "last_verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "custom_transport_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Required only when transport is CUSTOM; for example, a vendor-specific WebSocket binding."
+        },
+        "supported_protocol_versions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "description": "MCP protocol revision dates that this server has been verified to support."
+        }
+      },
+      "required": [
+        "record_type",
+        "server_id",
+        "display_name",
+        "maintainer",
+        "endpoint_class",
+        "transport",
+        "authentication_scheme",
+        "compatible_agent_ids",
+        "cost_and_plan_requirements",
+        "data_access_boundary",
+        "tools",
+        "last_verified_at",
+        "supported_protocol_versions"
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "transport": {
+            "const": "CUSTOM"
+          }
+        },
+        "required": [
+          "transport"
+        ]
+      },
+      "then": {
+        "required": [
+          "custom_transport_name"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "custom_transport_name"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "endpoint_class": {
+            "const": "LOCAL"
+          }
+        },
+        "required": [
+          "endpoint_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "transport": {
+            "enum": [
+              "STDIO",
+              "CUSTOM"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "transport": {
+            "enum": [
+              "STREAMABLE_HTTP",
+              "SSE_LEGACY",
+              "CUSTOM"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false,
+  "description": "Registry metadata only. Never store command-line secrets, tokens, raw authorization headers, cookies, or credential-bearing configuration."
+}

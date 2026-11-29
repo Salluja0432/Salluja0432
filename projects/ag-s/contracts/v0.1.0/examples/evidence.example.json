@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "evidence",
+  "id": "EVIDENCE-EXAMPLE-001",
+  "evidence_id": "EVIDENCE-EXAMPLE-001",
+  "created_at": "2026-11-22T19:30:00-03:00",
+  "updated_at": "2026-11-22T19:30:00-03:00",
+  "claim": "Synthetic example claim for schema validation.",
+  "source_type": "AUTOMATED_TEST",
+  "observed_by": "example.validator",
+  "observed_at": "2026-11-22T19:30:00-03:00",
+  "verification_method": "AUTOMATED_TEST",
+  "result": "PASS",
+  "evidence_refs": [
+    "example://validation-run"
+  ],
+  "limitations": [
+    "Synthetic example; not evidence of a live AG-S operation."
+  ]
+}

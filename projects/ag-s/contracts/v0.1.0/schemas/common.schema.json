@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ag-s.local/contracts/v0.1.0/schemas/common.schema.json",
+  "title": "AG-S common record definitions — draft 0.1.0",
+  "$defs": {
+    "recordEnvelope": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "id",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "verificationMethod": {
+      "enum": [
+        "USER_DIRECT_OBSERVATION",
+        "LOCAL_COMMAND_OUTPUT",
+        "CONNECTOR_READBACK",
+        "GIT_COMMIT_OR_DIFF",
+        "AGENT_SELF_REPORT",
+        "AUTOMATED_TEST"
+      ]
+    },
+    "toolClassification": {
+      "enum": [
+        "READ_ONLY",
+        "PREVIEW",
+        "WRITE",
+        "DESTRUCTIVE",
+        "COMMAND_EXECUTION",
+        "FILE_TRANSFER"
+      ]
+    }
+  }
+}

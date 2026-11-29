@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "agent",
+  "id": "example.local-agent",
+  "agent_id": "example.local-agent",
+  "created_at": "2026-11-22T19:30:00-03:00",
+  "updated_at": "2026-11-22T19:30:00-03:00",
+  "vendor": "Example",
+  "product_surface": "Synthetic local agent profile",
+  "version": "0.0.0",
+  "plan_tier": "example-only",
+  "supported_integration_modes": [
+    "MCP",
+    "MANUAL_HANDOFF"
+  ],
+  "supported_transports": [
+    "STDIO"
+  ],
+  "supported_capabilities": [
+    "READ_APPROVED_CONTEXT"
+  ],
+  "known_limits_regions": [],
+  "permission_approval_behavior": "Synthetic example; no real client capability is asserted.",
+  "last_verified_at": "2026-11-22T19:30:00-03:00",
+  "verification_source_refs": [
+    "example://synthetic-profile"
+  ]
+}

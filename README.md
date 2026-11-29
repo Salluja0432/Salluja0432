@@ -29,6 +29,15 @@ Também utilizo **Git e GitHub** para versionar meus trabalhos, organizar os rep
 
 ## 🚀 Projetos em destaque
 
+### [AntiGravity System (AG-S)](./projects/ag-s/README.md)
+
+Projeto de pesquisa e desenvolvimento sobre coordenação multiagente com governança humana, limites explícitos de permissão, proveniência e evidências verificáveis. A edição pública inclui arquitetura, princípios de segurança e o contrato compartilhado v0.1.0, com esquemas JSON, exemplos sintéticos e validador reproduzível.
+
+O projeto está em estágio inicial: não é uma plataforma hospedada nem possui adoção externa ou dependentes verificados. **A licença ainda está pendente**, portanto esta prévia pública ainda não deve ser chamada de open source.
+
+- [Visão geral e estado atual](./projects/ag-s/README.md)
+- [Contrato compartilhado v0.1.0](./projects/ag-s/contracts/v0.1.0/README.md)
+
 ### [Space Invaders — Módulo 3](https://github.com/Salluja0432/archiejoestar/tree/module3/SPACE_INVADERS)
 
 Jogo de terminal desenvolvido em TypeScript. A implementação reúne movimentação da nave e dos inimigos, disparos, pontuação e sistema de vidas.
