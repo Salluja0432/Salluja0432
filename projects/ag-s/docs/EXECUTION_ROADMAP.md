@@ -2,6 +2,19 @@
 
 This roadmap describes the intended development sequence. It distinguishes documented foundations from planned implementation and does not imply that a future stage has been completed.
 
+```mermaid
+flowchart TD
+    A["1 · Define problem and boundaries"] --> B["2 · Governance, permissions and approvals"]
+    B --> C["3 · Shared records and evidence contracts"]
+    C --> D["4 · Scoped adapters and coordination workflows"]
+    D --> E["5 · Isolated sandbox integration"]
+    E --> F["6 · Evidence review and hardening"]
+    F --> G["7 · Human-approved limited pilot"]
+    G --> H["8 · Iteration and possible broader use"]
+    F -. "Governance issue" .-> B
+    E -. "Integration issue" .-> D
+```
+
 ## Stage 1 — Problem definition and boundaries
 
 **Purpose:** define what AG-S coordinates and what remains outside its authority.
