@@ -4,31 +4,36 @@ This roadmap describes the intended development sequence. It distinguishes docum
 
 ```mermaid
 flowchart TD
-    A["1 · Define problem and boundaries"] --> B["2 · Governance, permissions and approvals"]
+    A["1 · Recover the original use case and define boundaries"] --> B["2 · Governance, permissions and approvals"]
     B --> C["3 · Shared records and evidence contracts"]
     C --> D["4 · Scoped adapters and coordination workflows"]
-    D --> E["5 · Isolated sandbox integration"]
+    D --> E["5 · Isolated integration and portability tests"]
     E --> F["6 · Evidence review and hardening"]
     F --> G["7 · Human-approved limited pilot"]
-    G --> H["8 · Iteration and possible broader use"]
+    G --> H["8 · Iterate and assess reusable public components"]
     F -. "Governance issue" .-> B
     E -. "Integration issue" .-> D
 ```
 
-## Stage 1 — Problem definition and boundaries
+## Stage 1 — Origin question and system boundaries
 
-**Purpose:** define what AG-S coordinates and what remains outside its authority.
+**Origin:** AG-S began while developing an earlier software project. The initial question was whether multiple AI chatbots and development tools could be used from a more unified environment, sharing relevant context, folders, and files while reducing the need to switch constantly between applications.
+
+The project then became an exploration of what was actually possible across different clients, connectors, local workspaces, and tool interfaces. The design evolved as capabilities and constraints became clearer; it did not begin with an assumption that all chatbots could share one unrestricted memory or filesystem.
+
+**Purpose:** define what AG-S should coordinate and what must remain under the authority of the human and each individual project.
 
 Work:
-- Define the fragmentation problem across AI clients, repositories, workspaces, and conversations.
+- Record the original workflow and its context-sharing needs.
+- Identify what each AI client or development tool can expose and under which permissions.
 - Establish project sovereignty and canonical-source boundaries.
 - Identify human approval points and actions that must remain outside autonomous authority.
 
-**Public maturity:** documented at the architecture and governance level.
+**Public maturity:** the origin, design question, and conceptual boundaries are documented. The integrated workflow has so far been exercised only in the author's local desktop environment.
 
 ## Stage 2 — Governance and security model
 
-**Purpose:** make authority, permissions, and accountability explicit before adding automation.
+**Purpose:** make authority, permissions, and accountability explicit before expanding automation.
 
 Work:
 - Define human ownership and approval requirements.
@@ -61,17 +66,18 @@ Planned work:
 
 **Public maturity:** architectural direction only. A generally available cross-client adapter layer is not included in this public snapshot.
 
-## Stage 5 — Isolated sandbox integration
+## Stage 5 — Isolated integration and portability tests
 
-**Purpose:** test the proposed workflows without exposing production projects or credentials.
+**Purpose:** test the proposed workflows outside the original desktop environment, without exposing production projects or credentials.
 
 Planned work:
 - Use synthetic or disposable project data.
+- Reproduce setup in a clean environment.
 - Verify permission boundaries and failure behavior in each supported host.
 - Test provenance, artifact references, cancellation, retries, and incomplete evidence.
 - Record test results and unresolved risks.
 
-**Public maturity:** planned validation stage. A concept diagram or design mockup is not evidence of a successful sandbox integration.
+**Public maturity:** broader portability and clean-environment validation remain planned. Local testing does not establish general compatibility.
 
 ## Stage 6 — Review and hardening
 
@@ -99,12 +105,13 @@ Planned work:
 
 ## Stage 8 — Iteration and possible broader use
 
-**Purpose:** use independently reviewed feedback to decide whether the system should expand.
+**Purpose:** use independently reviewed feedback to decide whether parts of AG-S should be made easier for others to reuse.
 
 Planned work:
 - Improve interoperability based on observed use.
 - Document reproducible installation and operation.
-- Invite external review and contributions after license and release boundaries are settled.
+- Invite external review and contributions after release boundaries are settled.
+- Identify which components are genuinely reusable outside the original workflow.
 - Measure adoption only from verifiable external evidence.
 
 **Public maturity:** long-term direction. No third-party adoption is claimed.
