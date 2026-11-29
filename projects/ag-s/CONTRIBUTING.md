@@ -2,6 +2,8 @@
 
 AG-S is an early-stage project. Contributions that improve clarity, testability, interoperability, or security are welcome for review.
 
+The public AG-S snapshot is licensed under the Apache License 2.0. Unless a contribution is explicitly marked otherwise by its submitter, contributions intentionally submitted for inclusion are offered under the terms of that license, consistent with Section 5. Contributors retain their own copyright.
+
 ## Before opening a pull request
 
 1. Open an issue describing the problem and proposed change.
