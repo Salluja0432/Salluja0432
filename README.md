@@ -31,11 +31,15 @@ Também utilizo **Git e GitHub** para versionar meus trabalhos, organizar os rep
 
 ### [AntiGravity System (AG-S)](./projects/ag-s/README.md)
 
-Projeto de pesquisa e desenvolvimento sobre coordenação multiagente com governança humana, limites explícitos de permissão, proveniência e evidências verificáveis. A edição pública inclui arquitetura, princípios de segurança e o contrato compartilhado v0.1.0, com esquemas JSON, exemplos sintéticos e validador reproduzível.
+Framework em desenvolvimento para coordenar trabalho assistido por múltiplas IAs, preservando governança humana, limites de permissão, fontes canônicas e evidências verificáveis.
 
-O projeto está em estágio inicial: não é uma plataforma hospedada nem possui adoção externa ou dependentes verificados. **A licença ainda está pendente**, portanto esta prévia pública ainda não deve ser chamada de open source.
+A apresentação pública começa pelo problema e pela proposta do sistema, mostra o fluxo planejado de execução e apresenta cinco páginas conceituais de interface criadas no Figma. Em seguida, disponibiliza a base técnica verificável: contrato compartilhado v0.1.0, esquemas JSON, exemplos sintéticos e validador.
 
-- [Visão geral e estado atual](./projects/ag-s/README.md)
+**Estado:** projeto em estágio inicial. As páginas do Figma são idealizações, não telas de um produto implementado. Não há alegação de adoção externa ou dependentes verificados. A licença ainda está pendente.
+
+- [O que é o AG-S e como pretende funcionar](./projects/ag-s/README.md)
+- [Fluxo de execução e roadmap](./projects/ag-s/docs/EXECUTION_ROADMAP.md)
+- [Atlas de conceitos do Figma — P-01 a P-05](./projects/ag-s/docs/DESIGN_CONCEPTS.md)
 - [Contrato compartilhado v0.1.0](./projects/ag-s/contracts/v0.1.0/README.md)
 
 ### [Space Invaders — Módulo 3](https://github.com/Salluja0432/archiejoestar/tree/module3/SPACE_INVADERS)
